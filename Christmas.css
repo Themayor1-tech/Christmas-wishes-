@@ -1,0 +1,155 @@
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #7f1d1d, #b91c1c, #d97706, #15803d, #9333ea, #e11d48);
+    background-size: 400% 400%;
+    animation: glowingColors 6s ease infinite;
+  }
+
+  @keyframes glowingColors {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 250, 245, 0.92);
+    max-width: 420px;
+    margin: 20px;
+    padding: 36px 28px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(255, 215, 0, 0.45), 0 18px 40px rgba(0, 0, 0, 0.25);
+    font-family: Georgia, serif;
+  }
+
+  .falling-emoji {
+    position: fixed;
+    top: -50px;
+    z-index: 1;
+    user-select: none;
+    pointer-events: none;
+    animation: fallDown linear forwards;
+  }
+
+  @keyframes fallDown {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+    }
+  }
+
+  h1 {
+    color: #9b1c1c;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  p {
+    color: #4a3531;
+    font-size: 17px;
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+
+  button {
+    background: linear-gradient(135deg, #d97706, #b91c1c);
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(185, 28, 28, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(185, 28, 28, 0.45);
+  }
+  /* Full-screen welcoming gift cover */
+  #welcomeOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, rgba(153, 27, 27, 0.92), rgba(69, 10, 10, 0.97));
+    backdrop-filter: blur(8px);
+    color: #fffaf0;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+
+  #welcomeOverlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  #welcomeOverlay .gift-box {
+    font-size: 64px;
+    margin-bottom: 16px;
+    animation: gentleBounce 1.8s ease-in-out infinite;
+  }
+
+  #welcomeOverlay h2 {
+    font-size: 26px;
+    margin: 0 0 10px;
+    color: #fde68a;
+  }
+
+  #welcomeOverlay p {
+    font-size: 16px;
+    color: #fef3c7;
+    margin: 0;
+    letter-spacing: 0.5px;
+  }
+
+  @keyframes gentleBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.06); }
+  }
+
+  /* Subtle top-right mute button */
+  #musicToggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 20;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 18px;
+    background: rgba(255, 250, 245, 0.88);
+    color: #9b1c1c;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .top-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+
+  .signature {
+    font-style: italic;
+    color: #9b1c1c;
+    font-weight: bold;
+    margin-bottom: 22px;
+    font-size: 16px;
+  }

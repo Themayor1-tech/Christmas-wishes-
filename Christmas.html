@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOUNG LEGEND ✨✝️☮️ — Holiday Wishes</title>
+  <link rel="stylesheet" href="Christmas.css">
+</head>
+<body>
+
+  <!-- Inviting Welcome Cover (Unlocks Music on Tap) -->
+  <div id="welcomeOverlay">
+    <div class="gift-box">🎁</div>
+    <h2>A Special Holiday Wish From YOUNG LEGEND ✨✝️☮️ <br>TO YOU SAVY😂❤️</h2>
+    <p>Tap anywhere to unwrap ✨</p>
+  </div>
+
+  <!-- Floating Music Control -->
+  <button id="musicToggle" aria-label="Toggle music">🔊</button>
+
+  <main class="card">
+    <div class="top-icon">🎄✨</div>
+    <h1>Merry Christmas &amp; Happy New Year 2027</h1>
+    <p>
+      Wrapped in winter’s grace, may your heart find its light. 
+      Wishing you a Christmas woven with love, anchored in peace, 
+      and glowing with joy—and a New Year filled with endless blessings, 
+      good health, and warm moments with everyone you cherish.GOD BLESS YOU❤️
+    </p>
+    <div class="signature">With love &amp; warm wishes, YOUNG LEGEND ✨✝️☮️</div>
+    <button id="wishesBtn">Send Warm Wishes</button>
+  </main>
+
+  <audio id="bgMusic" src="Art_roseman-jingle-bells-on-music-box-645220.mp3" loop preload="auto"></audio>
+
+  <script>
+    const emojis = ['🎄', '🦌', '✨', '❄️', '❤️', '🎁', '⭐', '🥂'];
+
+    function createFallingEmoji() {
+      const item = document.createElement('div');
+      item.classList.add('falling-emoji');
+      item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+      item.style.left = Math.random() * 100 + 'vw';
+      item.style.fontSize = (Math.random() * 18 + 18) + 'px';
+      const duration = Math.random() * 4 + 4;
+      item.style.animationDuration = duration + 's';
+
+      document.body.appendChild(item);
+
+      setTimeout(() => {
+        item.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(createFallingEmoji, 380);
+
+    // --- Unwrap Overlay & Music Control ---
+    const overlay = document.getElementById('welcomeOverlay');
+    const music = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const wishesBtn = document.getElementById('wishesBtn');
+    music.volume = 0.85;
+
+    function celebrateBurst(count = 25) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(createFallingEmoji, i * 50);
+      }
+    }
+
+    overlay.addEventListener('click', () => {
+      music.play().catch(() => {});
+      overlay.classList.add('hidden');
+      celebrateBurst(30);
+    });
+
+    musicToggle.addEventListener('click', () => {
+      if (music.paused) {
+        music.play();
+        musicToggle.innerText = '🔊';
+      } else {
+        music.pause();
+        musicToggle.innerText = '🔇';
+      }
+    });
+
+    wishesBtn.addEventListener('click', () => {
+      if (music.paused) {
+        music.play().catch(() => {});
+        musicToggle.innerText = '🔊';
+      }
+      wishesBtn.innerText = 'Warm Wishes Sent! ❤️🎄';
+      celebrateBurst(25);
+    });
+  </script>
+</body>
+</html>
